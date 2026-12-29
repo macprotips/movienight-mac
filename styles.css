@@ -175,7 +175,6 @@ html.is-mac .dl-other, html.is-not-mac .dl-mac { display: none; }
 input.join-code { width: 260px; height: 56px; margin: 0; padding: 0 16px; font-size: 26px; text-transform: uppercase; color: var(--ink); background: #1a1a1d; border: 1px solid #3a3a40; border-radius: 10px; }
 .join-code::placeholder { color: #8e8e96; }
 .join-form .btn { height: 56px; }
-#join-open:not([hidden]) ~ .btn { background: #242428; color: var(--ink); }
 
 @media (max-width: 1000px) { .hero { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
