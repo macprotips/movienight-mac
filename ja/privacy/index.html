@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+<script>
+  /* A first visit to an English page opens the reader's own language, if the site has it.
+     The language menu in the footer always wins. */
+  window.BASE = "/movienight-mac" // the folder the site is in, if any
+  ;(function () {
+    var codes = ['en', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'pt-BR', 'ja', 'zh-Hans', 'zh-Hant', 'he', 'ar'], here = 'ja', chosen
+    try { chosen = localStorage.getItem('language') } catch (e) {}
+    if (here !== 'en' || "privacy" === "missing") return
+    var match = function (l) {
+      l = l.toLowerCase()
+      if (/^zh/.test(l)) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans'
+      if (/^pt/.test(l)) return 'pt-BR'
+      if (/^iw/.test(l)) return 'he'
+      return codes.filter(function (c) { return c === l.slice(0, 2) })[0]
+    }
+    var want = chosen || (navigator.languages || [navigator.language || 'en']).map(match).filter(Boolean)[0]
+    if (want && want !== 'en' && codes.indexOf(want) > 0) { window.LEAVING = true; location.replace(BASE + '/' + want.toLowerCase() + location.pathname.slice(BASE.length) + location.search + location.hash) }
+  })()
+</script>
+<script>
+  /* Runs before first paint so the wrong button never flashes. */
+  (function () {
+    var ua = navigator.userAgent || ''
+    var isIOS = /iPhone|iPod|iPad/.test(ua)
+    var isMacUA = /Macintosh|Mac OS X/.test(ua)
+    var isIpadDesktop = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
+    var isMac = isMacUA && !isIOS && !isIpadDesktop
+    document.documentElement.classList.add(isMac ? 'is-mac' : 'is-not-mac')
+  })()
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="MovieNightが使用する情報、Macの外に出ない情報、情報の保存期間について説明します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MovieNight">
+<meta property="og:title" content="プライバシーポリシー · MovieNight">
+<meta property="og:description" content="MovieNightが使用する情報、Macの外に出ない情報、情報の保存期間について説明します。">
+<meta property="og:image" content="https://macprotips.github.io/movienight-mac/images/ja/og.png?v=1798516329">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://macprotips.github.io/movienight-mac/ja/privacy/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="プライバシーポリシー · MovieNight">
+<meta name="twitter:description" content="MovieNightが使用する情報、Macの外に出ない情報、情報の保存期間について説明します。">
+<meta name="twitter:image" content="https://macprotips.github.io/movienight-mac/images/ja/og.png?v=1798516329">
+<link rel="canonical" href="https://macprotips.github.io/movienight-mac/ja/privacy/">
+<link rel="alternate" hreflang="en" href="https://macprotips.github.io/movienight-mac/privacy/">
+<link rel="alternate" hreflang="de" href="https://macprotips.github.io/movienight-mac/de/privacy/">
+<link rel="alternate" hreflang="es" href="https://macprotips.github.io/movienight-mac/es/privacy/">
+<link rel="alternate" hreflang="fr" href="https://macprotips.github.io/movienight-mac/fr/privacy/">
+<link rel="alternate" hreflang="it" href="https://macprotips.github.io/movienight-mac/it/privacy/">
+<link rel="alternate" hreflang="nl" href="https://macprotips.github.io/movienight-mac/nl/privacy/">
+<link rel="alternate" hreflang="pl" href="https://macprotips.github.io/movienight-mac/pl/privacy/">
+<link rel="alternate" hreflang="pt-BR" href="https://macprotips.github.io/movienight-mac/pt-br/privacy/">
+<link rel="alternate" hreflang="ja" href="https://macprotips.github.io/movienight-mac/ja/privacy/">
+<link rel="alternate" hreflang="zh-Hans" href="https://macprotips.github.io/movienight-mac/zh-hans/privacy/">
+<link rel="alternate" hreflang="zh-Hant" href="https://macprotips.github.io/movienight-mac/zh-hant/privacy/">
+<link rel="alternate" hreflang="he" href="https://macprotips.github.io/movienight-mac/he/privacy/">
+<link rel="alternate" hreflang="ar" href="https://macprotips.github.io/movienight-mac/ar/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://macprotips.github.io/movienight-mac/privacy/">
+<link rel="icon" type="image/png" sizes="64x64" href="/movienight-mac/images/app-icon-64.png?v=1798516329">
+<link rel="apple-touch-icon" href="/movienight-mac/images/app-icon-256.png?v=1798516329">
+<link rel="stylesheet" href="/movienight-mac/styles.css?v=1798516329">
+<script>window.TEXT = {"js_copy_link": "Macで開くリンクをコピー", "js_link_copied": "リンクをコピーしました", "js_full": "フルスクリーンにする", "js_full_exit": "フルスクリーンを解除", "js_play": "再生", "js_pause": "一時停止", "js_mute": "消音", "js_unmute": "消音を解除", "js_time_of": "[time] / [length]", "js_chapters": ["冬","山","森","精霊","炎","春","クレジット"], "js_you_play": "再生を始めました。両方のMacで映画が始まります。", "js_sam_play": "Samさんが再生を始めました。両方のMacで映画が始まります。", "js_you_pause": "一時停止しました。両方のMacで映画が止まります。", "js_sam_pause": "Samさんが一時停止しました。両方のMacで映画が止まります。", "js_you_back": "10秒戻りました。両方のMacに反映されます。", "js_sam_back": "Samさんが10秒戻りました。両方のMacに反映されます。", "js_you_ahead": "10秒進みました。両方のMacに反映されます。", "js_sam_ahead": "Samさんが10秒進みました。両方のMacに反映されます。", "js_you_move": "再生位置を移動しました。両方のMacに反映されます。", "js_sam_move": "Samさんが再生位置を移動しました。両方のMacに反映されます。", "js_you_chapter": "「[chapter]」に移動しました。両方のMacに反映されます。", "js_sam_chapter": "Samさんが「[chapter]」に移動しました。両方のMacに反映されます。", "js_you_volume": "音量は人ごとの設定なので、自分のMacだけが変わりました。", "js_sam_volume": "音量は人ごとの設定なので、SamさんのMacだけが変わりました。", "js_pip_on": "映画をフローティングウインドウに表示しました。そこで一時停止すると、両方のMacで一時停止します。", "js_pip_off": "映画が元のウインドウに戻りました。", "js_pip_no": "このブラウザではフローティングウインドウを開けませんが、アプリでは開けます。", "js_join_invited": "映画の招待が届いています", "js_join_bad_code": "このルームコードは正しくありません。ルームコードは、ABCD-2345のような8文字の英数字です。", "js_join_on_mac": "これがルームコードです。MovieNightを開いて、「ルームに参加」をクリックしてください。", "js_join_not_mac": "MovieNightはMac用のアプリです。Macでこのリンクを開くか、MacのMovieNightでこのルームコードを入力してください。", "js_keys_thanks": "MovieNightをご購入いただき、ありがとうございます。", "js_keys_empty": "ライセンスキーを購入すると、このページに表示されます。リンクをなくした場合は、お支払い時のメールアドレスを添えてサポートにお問い合わせください。", "js_keys_incomplete": "このリンクは途中で切れています。ブックマークから開くか、お支払い時のメールアドレスを添えてサポートにお問い合わせください。", "js_keys_unknown": "この購入が見つかりませんでした。ブックマークから開くか、お支払い時のメールアドレスを添えてサポートにお問い合わせください。", "js_keys_refunded": "この購入は返金済みのため、ライセンスキーは使用できなくなりました。", "js_keys_not_paid": "お支払いがまだ確認されていません。1分ほど待ってから、このページを再読み込みしてください。", "js_keys_not_confirmed": "現在、お支払いを確認できません。1分ほど待ってから、このページを再読み込みしてください。", "js_keys_failed": "ライセンスキーを読み込めませんでした。1分ほど待ってからこのページを再読み込みするか、お支払い時のメールアドレスを添えてサポートにお問い合わせください。", "js_keys_offline": "ライセンスキーを読み込めませんでした。インターネット接続を確認してから、このページを再読み込みしてください。", "js_key": "ライセンスキー[number]", "js_key_yours": "ライセンスキー1（自分用）", "js_key_in_use": "使用中", "js_key_unused": "未使用", "js_copy": "コピー", "js_copied": "コピーしました", "js_copy_key": "ライセンスキー[number]をコピー", "js_copy_all": "すべてのライセンスキーをコピー", };</script>
+<title>プライバシーポリシー · MovieNight</title>
+
+</head>
+<body data-page="privacy">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+  <a href="/movienight-mac/ja/" class="brand"><img src="/movienight-mac/images/app-icon-64.png?v=1798516329" alt="" width="28" height="28">MovieNight</a>
+  <nav aria-label="サイト">
+    <a href="/movienight-mac/ja/#how">使い方</a>
+    <a href="/movienight-mac/ja/#price">価格</a>
+    <a href="/movienight-mac/ja/#questions">よくある質問</a>
+    <a href="/movienight-mac/ja/join/">ルームに参加</a>
+    
+  </nav>
+</header>
+
+  <main id="main" tabindex="-1">
+    <section class="doc">
+  <h1>プライバシーポリシー</h1>
+  <p class="updated">最終更新：2026年12月</p>
+
+  <h2>Macの外に出ない情報</h2>
+  <p>MovieNightは、すでにMacにある映画ファイルを再生します。次の情報がMacの外に出ることはありません。</p>
+  <ul>
+    <li>映画そのもの（映像と音声を含む）</li>
+    <li>ファイルの名前と、ディスク上の場所</li>
+    <li>字幕、音量、その他の個人の再生設定</li>
+  </ul>
+
+  <h2>ルームサービスが受け取る情報</h2>
+  <p>ルームは、オンラインサービスを通じて動作します。ルームを作成または参加すると、MovieNightは、ルームを動かすために必要な次の情報だけをサービスに送信します。</p>
+  <ul>
+    <li>映画の再生位置、準備ができているかどうか、およびいつ再生、一時停止、スキップをしたか</li>
+    <li>設定した名前と、追加した場合は写真とステータス</li>
+    <li>MovieNightのライセンスキーと、Macを識別するランダムな番号（1個のライセンスキーの使用をMac 2台までに制限するため）</li>
+    <li>映画ファイルのサイズと長さ、およびそのファイルからルームごとに計算されるコード（全員が同じ映画を開いているか確認するため）</li>
+  </ul>
+  <p>サービスが、動画、そのファイル名、保存場所を受け取ることはありません。一般のウェブサイトと同じように、接続中はIPアドレスがサービスに伝わります。IPアドレスは、不正利用を防ぐために使用します。</p>
+
+  <h2>情報の保存期間</h2>
+  <p>ルームとその中のすべての情報は、最後の人が退出してから6時間後に削除されます。作成から24時間を超えたルームは、誰もいなくなるとすぐに削除されます。</p>
+  <p>ライセンスキーを使用しているMacの一覧は、そのライセンスキーが有効である間、保存されます。「設定」でライセンスキーを削除すると、そのMacは一覧から削除されます。購入が返金されると、一覧全体が削除されます。</p>
+
+  <h2>共有リンク</h2>
+  <p>ルームでリンクを共有すると、サービスはそのリンクをルームの全員に送信し、ルームが削除されるときにリンクも削除します。共有リンクから動画をダウンロードする場合、Macは動画を公開しているウェブサイトに直接接続します。</p>
+
+  <h2>アップデート</h2>
+  <p>MovieNightは、新しいバージョンがあるかどうかを1日に1回確認します。この確認には、Macアプリで広く使われているアップデートツールのSparkleを使用します。</p>
+
+  <h2>診断情報</h2>
+  <p>MovieNightが、利用状況の分析データやクラッシュレポートを送信することはありません。必要な場合は、自分で診断レポートをコピーしてサポートに送ることができます。レポートに、名前、ファイルの場所、ルームコードは含まれません。</p>
+
+  
+
+  <h2>このポリシーの変更</h2>
+  <p>このポリシーを変更する場合は、新しいバージョンをこのページに掲載し、上部の日付を更新します。</p>
+</section>
+
+
+  </main>
+  <footer class="site-footer">
+  <p>© 2026 macprotips. 掲載している映画は、Blender Studioの<a href="https://studio.blender.org/projects/spring/">Spring</a>（一部を切り取って使用、<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）です。</p>
+  <nav aria-label="フッター">
+    <a href="/movienight-mac/ja/support/">サポート</a>
+    <a href="/movienight-mac/ja/privacy/">プライバシー</a>
+    
+    <select class="language" aria-label="言語" data-language>
+      <option value="en" lang="en">English</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="es" lang="es">Español</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="it" lang="it">Italiano</option>
+      <option value="nl" lang="nl">Nederlands</option>
+      <option value="pl" lang="pl">Polski</option>
+      <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+      <option value="ja" lang="ja" selected>日本語</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="he" lang="he">עברית</option>
+      <option value="ar" lang="ar">العربية</option>
+    </select>
+  </nav>
+</footer>
+
+  <script src="/movienight-mac/script.js?v=1798516329"></script>
+</body>
+</html>

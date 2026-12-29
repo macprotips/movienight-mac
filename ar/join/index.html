@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+<script>
+  /* A first visit to an English page opens the reader's own language, if the site has it.
+     The language menu in the footer always wins. */
+  window.BASE = "/movienight-mac" // the folder the site is in, if any
+  ;(function () {
+    var codes = ['en', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'pt-BR', 'ja', 'zh-Hans', 'zh-Hant', 'he', 'ar'], here = 'ar', chosen
+    try { chosen = localStorage.getItem('language') } catch (e) {}
+    if (here !== 'en' || "join" === "missing") return
+    var match = function (l) {
+      l = l.toLowerCase()
+      if (/^zh/.test(l)) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans'
+      if (/^pt/.test(l)) return 'pt-BR'
+      if (/^iw/.test(l)) return 'he'
+      return codes.filter(function (c) { return c === l.slice(0, 2) })[0]
+    }
+    var want = chosen || (navigator.languages || [navigator.language || 'en']).map(match).filter(Boolean)[0]
+    if (want && want !== 'en' && codes.indexOf(want) > 0) { window.LEAVING = true; location.replace(BASE + '/' + want.toLowerCase() + location.pathname.slice(BASE.length) + location.search + location.hash) }
+  })()
+</script>
+<script>
+  /* Runs before first paint so the wrong button never flashes. */
+  (function () {
+    var ua = navigator.userAgent || ''
+    var isIOS = /iPhone|iPod|iPad/.test(ua)
+    var isMacUA = /Macintosh|Mac OS X/.test(ua)
+    var isIpadDesktop = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
+    var isMac = isMacUA && !isIOS && !isIpadDesktop
+    document.documentElement.classList.add(isMac ? 'is-mac' : 'is-not-mac')
+  })()
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="وصلتك دعوة من أحد أصدقائك لمشاهدة فيلم معًا في MovieNight.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MovieNight">
+<meta property="og:title" content="وصلتك دعوة · MovieNight">
+<meta property="og:description" content="وصلتك دعوة من أحد أصدقائك لمشاهدة فيلم معًا في MovieNight.">
+<meta property="og:image" content="https://macprotips.github.io/movienight-mac/images/ar/og.png?v=1798516329">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://macprotips.github.io/movienight-mac/ar/join/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="وصلتك دعوة · MovieNight">
+<meta name="twitter:description" content="وصلتك دعوة من أحد أصدقائك لمشاهدة فيلم معًا في MovieNight.">
+<meta name="twitter:image" content="https://macprotips.github.io/movienight-mac/images/ar/og.png?v=1798516329">
+<link rel="canonical" href="https://macprotips.github.io/movienight-mac/ar/join/">
+<link rel="alternate" hreflang="en" href="https://macprotips.github.io/movienight-mac/join/">
+<link rel="alternate" hreflang="de" href="https://macprotips.github.io/movienight-mac/de/join/">
+<link rel="alternate" hreflang="es" href="https://macprotips.github.io/movienight-mac/es/join/">
+<link rel="alternate" hreflang="fr" href="https://macprotips.github.io/movienight-mac/fr/join/">
+<link rel="alternate" hreflang="it" href="https://macprotips.github.io/movienight-mac/it/join/">
+<link rel="alternate" hreflang="nl" href="https://macprotips.github.io/movienight-mac/nl/join/">
+<link rel="alternate" hreflang="pl" href="https://macprotips.github.io/movienight-mac/pl/join/">
+<link rel="alternate" hreflang="pt-BR" href="https://macprotips.github.io/movienight-mac/pt-br/join/">
+<link rel="alternate" hreflang="ja" href="https://macprotips.github.io/movienight-mac/ja/join/">
+<link rel="alternate" hreflang="zh-Hans" href="https://macprotips.github.io/movienight-mac/zh-hans/join/">
+<link rel="alternate" hreflang="zh-Hant" href="https://macprotips.github.io/movienight-mac/zh-hant/join/">
+<link rel="alternate" hreflang="he" href="https://macprotips.github.io/movienight-mac/he/join/">
+<link rel="alternate" hreflang="ar" href="https://macprotips.github.io/movienight-mac/ar/join/">
+<link rel="alternate" hreflang="x-default" href="https://macprotips.github.io/movienight-mac/join/">
+<link rel="icon" type="image/png" sizes="64x64" href="/movienight-mac/images/app-icon-64.png?v=1798516329">
+<link rel="apple-touch-icon" href="/movienight-mac/images/app-icon-256.png?v=1798516329">
+<link rel="stylesheet" href="/movienight-mac/styles.css?v=1798516329">
+<script>window.TEXT = {"js_copy_link": "نسخ الرابط لفتحه على الـ Mac", "js_link_copied": "تم نسخ الرابط", "js_full": "ملء الشاشة", "js_full_exit": "إنهاء وضع ملء الشاشة", "js_play": "تشغيل", "js_pause": "إيقاف مؤقت", "js_mute": "كتم الصوت", "js_unmute": "إلغاء كتم الصوت", "js_time_of": "[time] من [length]", "js_chapters": ["الشتاء","الجبل","الغابة","الأرواح","النار","الربيع","شارة النهاية"], "js_you_play": "ضغطت على زر التشغيل، فبدأ الفيلم على الجهازين.", "js_sam_play": "تم التشغيل من جهاز Sam، فبدأ الفيلم على الجهازين.", "js_you_pause": "أوقفت الفيلم مؤقتًا، فتوقف على الجهازين.", "js_sam_pause": "تم الإيقاف المؤقت من جهاز Sam، فتوقف الفيلم على الجهازين.", "js_you_back": "أرجعت الفيلم 10 ثوانٍ على الجهازين.", "js_sam_back": "تم الرجوع 10 ثوانٍ من جهاز Sam، فرجع الفيلم على الجهازين.", "js_you_ahead": "قدّمت الفيلم 10 ثوانٍ على الجهازين.", "js_sam_ahead": "تم التقديم 10 ثوانٍ من جهاز Sam، فتقدم الفيلم على الجهازين.", "js_you_move": "نقلت الفيلم إلى موضع آخر على الجهازين.", "js_sam_move": "تم تغيير الموضع من جهاز Sam، فانتقل الفيلم على الجهازين.", "js_you_chapter": "انتقلت إلى «[chapter]» على الجهازين.", "js_sam_chapter": "تم اختيار «[chapter]» من جهاز Sam، فانتقل الفيلم على الجهازين.", "js_you_volume": "مستوى الصوت خاص بكل شخص، لذلك تغيّر على جهازك فقط.", "js_sam_volume": "مستوى الصوت خاص بكل شخص، لذلك تغيّر على جهاز Sam فقط.", "js_pip_on": "الفيلم الآن في نافذة عائمة. عند إيقافه مؤقتًا هناك، يتوقف على الجهازين.", "js_pip_off": "عاد الفيلم إلى نافذته.", "js_pip_no": "لا يمكن لهذا المتصفح فتح نافذة عائمة هنا، لكن التطبيق يمكنه ذلك.", "js_join_invited": "وصلتك دعوة لمشاهدة فيلم", "js_join_bad_code": "رمز الغرفة هذا غير صالح. يتكون رمز الغرفة من 8 أحرف وأرقام، مثل ABCD-2345.", "js_join_on_mac": "هذا هو رمز الغرفة. يمكنك فتح MovieNight، ثم النقر على «الانضمام إلى غرفة».", "js_join_not_mac": "تطبيق MovieNight مخصص لأجهزة Mac. يمكنك فتح هذا الرابط على الـ Mac لديك، أو إدخال هذا الرمز في MovieNight هناك.", "js_keys_thanks": "شكرًا لشرائك MovieNight.", "js_keys_empty": "تعرض هذه الصفحة مفاتيحك بعد شرائها. إذا فقدت الرابط، يرجى التواصل مع الدعم وذكر عنوان البريد الإلكتروني المستخدم عند الدفع.", "js_keys_incomplete": "هذا الرابط غير مكتمل. يرجى استخدام الإشارة المرجعية، أو التواصل مع الدعم وذكر عنوان البريد الإلكتروني المستخدم عند الدفع.", "js_keys_unknown": "تعذر العثور على عملية الشراء هذه. يرجى استخدام الإشارة المرجعية، أو التواصل مع الدعم وذكر عنوان البريد الإلكتروني المستخدم عند الدفع.", "js_keys_refunded": "تم رد ثمن عملية الشراء هذه، لذلك لم تعد مفاتيحها صالحة.", "js_keys_not_paid": "لم يتم تأكيد الدفع بعد. يرجى إعادة تحميل هذه الصفحة بعد دقيقة.", "js_keys_not_confirmed": "تعذر تأكيد الدفع الآن. يرجى إعادة تحميل هذه الصفحة بعد دقيقة.", "js_keys_failed": "تعذر تحميل مفاتيحك. يرجى إعادة تحميل هذه الصفحة بعد دقيقة، أو التواصل مع الدعم وذكر عنوان البريد الإلكتروني المستخدم عند الدفع.", "js_keys_offline": "تعذر تحميل مفاتيحك. يرجى التحقق من اتصال الإنترنت، ثم إعادة تحميل هذه الصفحة.", "js_key": "المفتاح [number]", "js_key_yours": "المفتاح 1 · لك", "js_key_in_use": "مستخدم", "js_key_unused": "لم يُستخدم بعد", "js_copy": "نسخ", "js_copied": "تم النسخ", "js_copy_key": "نسخ المفتاح [number]", "js_copy_all": "نسخ كل المفاتيح", };</script>
+<title>وصلتك دعوة · MovieNight</title>
+
+</head>
+<body data-page="join">
+  <a class="skip-link" href="#main">الانتقال إلى المحتوى</a>
+  <header class="site-header">
+  <a href="/movienight-mac/ar/" class="brand"><img src="/movienight-mac/images/app-icon-64.png?v=1798516329" alt="" width="28" height="28">MovieNight</a>
+  <nav aria-label="الموقع">
+    <a href="/movienight-mac/ar/#how">كيف يعمل</a>
+    <a href="/movienight-mac/ar/#price">السعر</a>
+    <a href="/movienight-mac/ar/#questions">الأسئلة</a>
+    <a href="/movienight-mac/ar/join/">الانضمام إلى غرفة</a>
+    
+  </nav>
+</header>
+
+  <main id="main" tabindex="-1">
+    <section class="center">
+  <h1 id="join-title">الانضمام إلى غرفة</h1>
+  <p class="lede" id="join-lede">يرجى إدخال رمز الغرفة الذي وصلك من أحد أصدقائك. يتكون الرمز من 8 أحرف وأرقام.</p>
+  <form class="join-form" id="join-form" action="/movienight-mac/ar/join/">
+    <input class="join-code" name="code" aria-label="رمز الغرفة" placeholder="ABCD-2345" maxlength="9" pattern="[A-Za-z0-9]{4}-?[A-Za-z0-9]{4}" title="يتكون رمز الغرفة من 8 أحرف وأرقام" required autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button class="btn">متابعة</button>
+  </form>
+  <p class="join-code" id="join-code" hidden></p>
+  <div class="ctas" id="join-actions" hidden>
+    <a class="btn mac-only" id="join-open" href="movienight://join/" hidden>فتح MovieNight</a>
+    <!-- Macs get the download. Everything else gets a way to send this page to a Mac.
+     Params: k (its text), href, direct (adds a download attribute for a file link). -->
+<span class="btn btn-soon">قريبًا</span>
+
+  </div>
+  
+</section>
+
+<script>
+  (function () {
+    var given = new URLSearchParams(location.search).get('code')
+    var code = (given || '').toUpperCase().replace(/[^A-Z0-9]/g, '')
+    if (code.length !== 8) {
+      if (given) document.getElementById('join-lede').textContent = TEXT.js_join_bad_code
+      return
+    }
+    var shown = document.getElementById('join-code')
+    shown.textContent = code.slice(0, 4) + '-' + code.slice(4)
+    shown.hidden = false
+    document.getElementById('join-form').hidden = true
+    document.getElementById('join-actions').hidden = false
+    document.getElementById('join-title').textContent = TEXT.js_join_invited
+    document.getElementById('join-lede').textContent = document.documentElement.classList.contains('is-not-mac')
+      ? TEXT.js_join_not_mac
+      : TEXT.js_join_on_mac
+    var open = document.getElementById('join-open')
+    open.href = 'movienight://join/' + code
+    open.hidden = false
+  })()
+</script>
+
+
+  </main>
+  <footer class="site-footer">
+  <p>© 2026 macprotips. الفيلم المعروض هو <a href="https://studio.blender.org/projects/spring/">Spring</a> من Blender Studio، بعد قص الصورة، بموجب رخصة <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav aria-label="التذييل">
+    <a href="/movienight-mac/ar/support/">الدعم</a>
+    <a href="/movienight-mac/ar/privacy/">الخصوصية</a>
+    
+    <select class="language" aria-label="اللغة" data-language>
+      <option value="en" lang="en">English</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="es" lang="es">Español</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="it" lang="it">Italiano</option>
+      <option value="nl" lang="nl">Nederlands</option>
+      <option value="pl" lang="pl">Polski</option>
+      <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="he" lang="he">עברית</option>
+      <option value="ar" lang="ar" selected>العربية</option>
+    </select>
+  </nav>
+</footer>
+
+  <script src="/movienight-mac/script.js?v=1798516329"></script>
+</body>
+</html>

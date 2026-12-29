@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<script>
+  /* A first visit to an English page opens the reader's own language, if the site has it.
+     The language menu in the footer always wins. */
+  window.BASE = "/movienight-mac" // the folder the site is in, if any
+  ;(function () {
+    var codes = ['en', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'pt-BR', 'ja', 'zh-Hans', 'zh-Hant', 'he', 'ar'], here = 'en', chosen
+    try { chosen = localStorage.getItem('language') } catch (e) {}
+    if (here !== 'en' || "missing" === "missing") return
+    var match = function (l) {
+      l = l.toLowerCase()
+      if (/^zh/.test(l)) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans'
+      if (/^pt/.test(l)) return 'pt-BR'
+      if (/^iw/.test(l)) return 'he'
+      return codes.filter(function (c) { return c === l.slice(0, 2) })[0]
+    }
+    var want = chosen || (navigator.languages || [navigator.language || 'en']).map(match).filter(Boolean)[0]
+    if (want && want !== 'en' && codes.indexOf(want) > 0) { window.LEAVING = true; location.replace(BASE + '/' + want.toLowerCase() + location.pathname.slice(BASE.length) + location.search + location.hash) }
+  })()
+</script>
+<script>
+  /* Runs before first paint so the wrong button never flashes. */
+  (function () {
+    var ua = navigator.userAgent || ''
+    var isIOS = /iPhone|iPod|iPad/.test(ua)
+    var isMacUA = /Macintosh|Mac OS X/.test(ua)
+    var isIpadDesktop = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
+    var isMac = isMacUA && !isIOS && !isIpadDesktop
+    document.documentElement.classList.add(isMac ? 'is-mac' : 'is-not-mac')
+  })()
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="MovieNight is a video player for Mac that keeps a movie in sync for up to 12 people in different places. Each person plays their own copy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MovieNight">
+<meta property="og:title" content="Page not found · MovieNight">
+<meta property="og:description" content="MovieNight is a video player for Mac that keeps a movie in sync for up to 12 people in different places. Each person plays their own copy.">
+<meta property="og:image" content="https://macprotips.github.io/movienight-mac/images/og.png?v=1798516329">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://macprotips.github.io/movienight-mac/404.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Page not found · MovieNight">
+<meta name="twitter:description" content="MovieNight is a video player for Mac that keeps a movie in sync for up to 12 people in different places. Each person plays their own copy.">
+<meta name="twitter:image" content="https://macprotips.github.io/movienight-mac/images/og.png?v=1798516329">
+<link rel="canonical" href="https://macprotips.github.io/movienight-mac/404.html">
+<link rel="icon" type="image/png" sizes="64x64" href="/movienight-mac/images/app-icon-64.png?v=1798516329">
+<link rel="apple-touch-icon" href="/movienight-mac/images/app-icon-256.png?v=1798516329">
+<link rel="stylesheet" href="/movienight-mac/styles.css?v=1798516329">
+<script>window.TEXT = {"js_copy_link": "Copy link for my Mac", "js_link_copied": "Link copied", "js_full": "Full screen", "js_full_exit": "Exit full screen", "js_play": "Play", "js_pause": "Pause", "js_mute": "Mute", "js_unmute": "Unmute", "js_time_of": "[time] of [length]", "js_chapters": ["Winter","The mountain","The forest","The spirits","The fire","Spring","Credits"], "js_you_play": "You pressed play, and the movie started on both Macs.", "js_sam_play": "Sam pressed play, and the movie started on both Macs.", "js_you_pause": "You paused, and the movie stopped on both Macs.", "js_sam_pause": "Sam paused, and the movie stopped on both Macs.", "js_you_back": "You went back 10 seconds on both Macs.", "js_sam_back": "Sam went back 10 seconds on both Macs.", "js_you_ahead": "You skipped ahead 10 seconds on both Macs.", "js_sam_ahead": "Sam skipped ahead 10 seconds on both Macs.", "js_you_move": "You moved the movie on both Macs.", "js_sam_move": "Sam moved the movie on both Macs.", "js_you_chapter": "You jumped to “[chapter]” on both Macs.", "js_sam_chapter": "Sam jumped to “[chapter]” on both Macs.", "js_you_volume": "Volume is personal, so it only changed on your Mac.", "js_sam_volume": "Volume is personal, so it only changed on Sam’s Mac.", "js_pip_on": "The movie is now in a floating window. If you pause it there, it pauses on both Macs.", "js_pip_off": "The movie is back in its window.", "js_pip_no": "This browser can’t open a floating window here, but the app can.", "js_join_invited": "You’ve been invited to watch a movie", "js_join_bad_code": "That room code isn’t valid. A room code has 8 letters and numbers, like ABCD-2345.", "js_join_on_mac": "This is the room code. Open MovieNight, then click Join Room.", "js_join_not_mac": "MovieNight is a Mac app. Open this link on your Mac, or enter this code in MovieNight there.", "js_keys_thanks": "Thank you for buying MovieNight.", "js_keys_empty": "This page lists your keys after you buy them. If you have lost your link, contact support and include the email address you paid with.", "js_keys_incomplete": "This link is incomplete. Use your bookmark, or contact support and include the email address you paid with.", "js_keys_unknown": "We couldn’t find this purchase. Use your bookmark, or contact support and include the email address you paid with.", "js_keys_refunded": "This purchase was refunded, so its keys no longer work.", "js_keys_not_paid": "Your payment hasn’t been confirmed yet. Reload this page in a minute.", "js_keys_not_confirmed": "We couldn’t confirm your payment just now. Reload this page in a minute.", "js_keys_failed": "We couldn’t load your keys. Reload this page in a minute, or contact support and include the email address you paid with.", "js_keys_offline": "We couldn’t load your keys. Check your internet connection, then reload this page.", "js_key": "Key [number]", "js_key_yours": "Key 1 · Yours", "js_key_in_use": "In use", "js_key_unused": "Not used yet", "js_copy": "Copy", "js_copied": "Copied", "js_copy_key": "Copy key [number]", "js_copy_all": "Copy all keys", };</script>
+<title>Page not found · MovieNight</title>
+
+</head>
+<body data-page="missing">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <a href="/movienight-mac/" class="brand"><img src="/movienight-mac/images/app-icon-64.png?v=1798516329" alt="" width="28" height="28">MovieNight</a>
+  <nav aria-label="Site">
+    <a href="/movienight-mac/#how">How it works</a>
+    <a href="/movienight-mac/#price">Pricing</a>
+    <a href="/movienight-mac/#questions">Questions</a>
+    <a href="/movienight-mac/join/">Join a room</a>
+    
+  </nav>
+</header>
+
+  <main id="main" tabindex="-1">
+    <section class="center">
+  <h1 data-missing="0">Page not found</h1>
+  <p class="lede" data-missing="1">We couldn’t find this page. The link may be incomplete, or the page may have moved.</p>
+  <div class="ctas">
+    <a href="/movienight-mac/" class="btn" data-missing="2">Go to the home page</a>
+    <a href="/movienight-mac/support/" class="btn btn-secondary" data-missing="3">Support</a>
+  </div>
+</section>
+
+<script>
+  /* The host shows this one page for every language, so it reads the language from the address. */
+  (function () {
+    var all = {'de': ["Seite nicht gefunden", "Wir konnten diese Seite nicht finden. Vielleicht ist der Link unvollständig oder die Seite ist umgezogen.", "Zur Startseite", "Support"], 'es': ["Página no encontrada", "No hemos encontrado esta página. Puede que el enlace esté incompleto o que la página se haya movido.", "Ir a la página de inicio", "Soporte"], 'fr': ["Page introuvable", "Nous n’avons pas trouvé cette page. Le lien est peut-être incomplet, ou la page a été déplacée.", "Aller à la page d’accueil", "Assistance"], 'it': ["Pagina non trovata", "Non abbiamo trovato questa pagina. Il link potrebbe essere incompleto o la pagina potrebbe essere stata spostata.", "Vai alla pagina iniziale", "Supporto"], 'nl': ["Pagina niet gevonden", "We konden deze pagina niet vinden. De link is misschien onvolledig, of de pagina is verplaatst.", "Ga naar de homepage", "Support"], 'pl': ["Nie znaleziono strony", "Nie możemy znaleźć tej strony. Łącze może być niekompletne albo strona została przeniesiona.", "Przejdź na stronę główną", "Pomoc"], 'pt-br': ["Página não encontrada", "Não encontramos esta página. O link pode estar incompleto, ou a página pode ter mudado de lugar.", "Ir para a página inicial", "Suporte"], 'ja': ["ページが見つかりません", "このページは見つかりませんでした。リンクが途中で切れているか、ページが移動した可能性があります。", "トップページへ移動", "サポート"], 'zh-hans': ["找不到页面", "找不到这个页面。链接可能不完整，或者页面已移动。", "返回首页", "支持"], 'zh-hant': ["找不到網頁", "我們找不到這個網頁。連結可能不完整，或網頁可能已經移到別處。", "前往首頁", "支援"], 'he': ["העמוד לא נמצא", "לא מצאנו את העמוד הזה. ייתכן שהקישור לא שלם, או שהעמוד עבר למקום אחר.", "לעמוד הבית", "תמיכה"], 'ar': ["الصفحة غير موجودة", "تعذر العثور على هذه الصفحة. قد يكون الرابط غير مكتمل، أو ربما نُقلت الصفحة.", "الانتقال إلى الصفحة الرئيسية", "الدعم"], }
+    var code = location.pathname.slice(BASE.length).split('/')[1], words = all[code]
+    if (!words) return
+    document.documentElement.lang = code
+    if (code === 'he' || code === 'ar') document.documentElement.dir = 'rtl'
+    document.querySelectorAll('[data-missing]').forEach(function (e) {
+      e.textContent = words[e.dataset.missing]
+      if (e.href) e.href = BASE + '/' + code + new URL(e.href).pathname.slice(BASE.length)
+    })
+  })()
+</script>
+
+  </main>
+  <footer class="site-footer">
+  <p>© 2026 macprotips. The film shown is <a href="https://studio.blender.org/projects/spring/">Spring</a> by Blender Studio, cropped, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav aria-label="Footer">
+    <a href="/movienight-mac/support/">Support</a>
+    <a href="/movienight-mac/privacy/">Privacy</a>
+    
+    <select class="language" aria-label="Language" data-language>
+      <option value="en" lang="en">English</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="es" lang="es">Español</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="it" lang="it">Italiano</option>
+      <option value="nl" lang="nl">Nederlands</option>
+      <option value="pl" lang="pl">Polski</option>
+      <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="he" lang="he">עברית</option>
+      <option value="ar" lang="ar">العربية</option>
+    </select>
+  </nav>
+</footer>
+
+  <script src="/movienight-mac/script.js?v=1798516329"></script>
+</body>
+</html>

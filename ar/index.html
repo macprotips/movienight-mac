@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+<script>
+  /* A first visit to an English page opens the reader's own language, if the site has it.
+     The language menu in the footer always wins. */
+  window.BASE = "/movienight-mac" // the folder the site is in, if any
+  ;(function () {
+    var codes = ['en', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'pt-BR', 'ja', 'zh-Hans', 'zh-Hant', 'he', 'ar'], here = 'ar', chosen
+    try { chosen = localStorage.getItem('language') } catch (e) {}
+    if (here !== 'en' || "home" === "missing") return
+    var match = function (l) {
+      l = l.toLowerCase()
+      if (/^zh/.test(l)) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans'
+      if (/^pt/.test(l)) return 'pt-BR'
+      if (/^iw/.test(l)) return 'he'
+      return codes.filter(function (c) { return c === l.slice(0, 2) })[0]
+    }
+    var want = chosen || (navigator.languages || [navigator.language || 'en']).map(match).filter(Boolean)[0]
+    if (want && want !== 'en' && codes.indexOf(want) > 0) { window.LEAVING = true; location.replace(BASE + '/' + want.toLowerCase() + location.pathname.slice(BASE.length) + location.search + location.hash) }
+  })()
+</script>
+<script>
+  /* Runs before first paint so the wrong button never flashes. */
+  (function () {
+    var ua = navigator.userAgent || ''
+    var isIOS = /iPhone|iPod|iPad/.test(ua)
+    var isMacUA = /Macintosh|Mac OS X/.test(ua)
+    var isIpadDesktop = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
+    var isMac = isMacUA && !isIOS && !isIpadDesktop
+    document.documentElement.classList.add(isMac ? 'is-mac' : 'is-not-mac')
+  })()
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="مشغّل فيديو لأجهزة Mac يحافظ على تزامن الفيلم بين ما يصل إلى 12 شخصًا في أماكن مختلفة. يشغّل كل شخص نسخته الخاصة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MovieNight">
+<meta property="og:title" content="مشاهدة الأفلام مع الأصدقاء بالتزامن على Mac · MovieNight">
+<meta property="og:description" content="مشغّل فيديو لأجهزة Mac يحافظ على تزامن الفيلم بين ما يصل إلى 12 شخصًا في أماكن مختلفة. يشغّل كل شخص نسخته الخاصة.">
+<meta property="og:image" content="https://macprotips.github.io/movienight-mac/images/ar/og.png?v=1798516329">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://macprotips.github.io/movienight-mac/ar/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مشاهدة الأفلام مع الأصدقاء بالتزامن على Mac · MovieNight">
+<meta name="twitter:description" content="مشغّل فيديو لأجهزة Mac يحافظ على تزامن الفيلم بين ما يصل إلى 12 شخصًا في أماكن مختلفة. يشغّل كل شخص نسخته الخاصة.">
+<meta name="twitter:image" content="https://macprotips.github.io/movienight-mac/images/ar/og.png?v=1798516329">
+<link rel="canonical" href="https://macprotips.github.io/movienight-mac/ar/">
+<link rel="alternate" hreflang="en" href="https://macprotips.github.io/movienight-mac/">
+<link rel="alternate" hreflang="de" href="https://macprotips.github.io/movienight-mac/de/">
+<link rel="alternate" hreflang="es" href="https://macprotips.github.io/movienight-mac/es/">
+<link rel="alternate" hreflang="fr" href="https://macprotips.github.io/movienight-mac/fr/">
+<link rel="alternate" hreflang="it" href="https://macprotips.github.io/movienight-mac/it/">
+<link rel="alternate" hreflang="nl" href="https://macprotips.github.io/movienight-mac/nl/">
+<link rel="alternate" hreflang="pl" href="https://macprotips.github.io/movienight-mac/pl/">
+<link rel="alternate" hreflang="pt-BR" href="https://macprotips.github.io/movienight-mac/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://macprotips.github.io/movienight-mac/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://macprotips.github.io/movienight-mac/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://macprotips.github.io/movienight-mac/zh-hant/">
+<link rel="alternate" hreflang="he" href="https://macprotips.github.io/movienight-mac/he/">
+<link rel="alternate" hreflang="ar" href="https://macprotips.github.io/movienight-mac/ar/">
+<link rel="alternate" hreflang="x-default" href="https://macprotips.github.io/movienight-mac/">
+<link rel="icon" type="image/png" sizes="64x64" href="/movienight-mac/images/app-icon-64.png?v=1798516329">
+<link rel="apple-touch-icon" href="/movienight-mac/images/app-icon-256.png?v=1798516329">
+<link rel="stylesheet" href="/movienight-mac/styles.css?v=1798516329">
+<script>window.TEXT = {"js_copy_link": "نسخ الرابط لفتحه على الـ Mac", "js_link_copied": "تم نسخ الرابط", "js_full": "ملء الشاشة", "js_full_exit": "إنهاء وضع ملء الشاشة", "js_play": "تشغيل", "js_pause": "إيقاف مؤقت", "js_mute": "كتم الصوت", "js_unmute": "إلغاء كتم الصوت", "js_time_of": "[time] من [length]", "js_chapters": ["الشتاء","الجبل","الغابة","الأرواح","النار","الربيع","شارة النهاية"], "js_you_play": "ضغطت على زر التشغيل، فبدأ الفيلم على الجهازين.", "js_sam_play": "تم التشغيل من جهاز Sam، فبدأ الفيلم على الجهازين.", "js_you_pause": "أوقفت الفيلم مؤقتًا، فتوقف على الجهازين.", "js_sam_pause": "تم الإيقاف المؤقت من جهاز Sam، فتوقف الفيلم على الجهازين.", "js_you_back": "أرجعت الفيلم 10 ثوانٍ على الجهازين.", "js_sam_back": "تم الرجوع 10 ثوانٍ من جهاز Sam، فرجع الفيلم على الجهازين.", "js_you_ahead": "قدّمت الفيلم 10 ثوانٍ على الجهازين.", "js_sam_ahead": "تم التقديم 10 ثوانٍ من جهاز Sam، فتقدم الفيلم على الجهازين.", "js_you_move": "نقلت الفيلم إلى موضع آخر على الجهازين.", "js_sam_move": "تم تغيير الموضع من جهاز Sam، فانتقل الفيلم على الجهازين.", "js_you_chapter": "انتقلت إلى «[chapter]» على الجهازين.", "js_sam_chapter": "تم اختيار «[chapter]» من جهاز Sam، فانتقل الفيلم على الجهازين.", "js_you_volume": "مستوى الصوت خاص بكل شخص، لذلك تغيّر على جهازك فقط.", "js_sam_volume": "مستوى الصوت خاص بكل شخص، لذلك تغيّر على جهاز Sam فقط.", "js_pip_on": "الفيلم الآن في نافذة عائمة. عند إيقافه مؤقتًا هناك، يتوقف على الجهازين.", "js_pip_off": "عاد الفيلم إلى نافذته.", "js_pip_no": "لا يمكن لهذا المتصفح فتح نافذة عائمة هنا، لكن التطبيق يمكنه ذلك.", "js_join_invited": "وصلتك دعوة لمشاهدة فيلم", "js_join_bad_code": "رمز الغرفة هذا غير صالح. يتكون رمز الغرفة من 8 أحرف وأرقام، مثل ABCD-2345.", "js_join_on_mac": "هذا هو رمز الغرفة. يمكنك فتح MovieNight، ثم النقر على «الانضمام إلى غرفة».", "js_join_not_mac": "تطبيق MovieNight مخصص لأجهزة Mac. يمكنك فتح هذا الرابط على الـ Mac لديك، أو إدخال هذا الرمز في MovieNight هناك.", "js_keys_thanks": "شكرًا لشرائك MovieNight.", "js_keys_empty": "تعرض هذه الصفحة مفاتيحك بعد شرائها. إذا فقدت الرابط، يرجى التواصل مع الدعم وذكر عنوان البريد الإلكتروني المستخدم عند الدفع.", "js_keys_incomplete": "هذا الرابط غير مكتمل. يرجى استخدام الإشارة المرجعية، أو التواصل مع الدعم وذكر عنوان البريد الإلكتروني المستخدم عند الدفع.", "js_keys_unknown": "تعذر العثور على عملية الشراء هذه. يرجى استخدام الإشارة المرجعية، أو التواصل مع الدعم وذكر عنوان البريد الإلكتروني المستخدم عند الدفع.", "js_keys_refunded": "تم رد ثمن عملية الشراء هذه، لذلك لم تعد مفاتيحها صالحة.", "js_keys_not_paid": "لم يتم تأكيد الدفع بعد. يرجى إعادة تحميل هذه الصفحة بعد دقيقة.", "js_keys_not_confirmed": "تعذر تأكيد الدفع الآن. يرجى إعادة تحميل هذه الصفحة بعد دقيقة.", "js_keys_failed": "تعذر تحميل مفاتيحك. يرجى إعادة تحميل هذه الصفحة بعد دقيقة، أو التواصل مع الدعم وذكر عنوان البريد الإلكتروني المستخدم عند الدفع.", "js_keys_offline": "تعذر تحميل مفاتيحك. يرجى التحقق من اتصال الإنترنت، ثم إعادة تحميل هذه الصفحة.", "js_key": "المفتاح [number]", "js_key_yours": "المفتاح 1 · لك", "js_key_in_use": "مستخدم", "js_key_unused": "لم يُستخدم بعد", "js_copy": "نسخ", "js_copied": "تم النسخ", "js_copy_key": "نسخ المفتاح [number]", "js_copy_all": "نسخ كل المفاتيح", };</script>
+<title>مشاهدة الأفلام مع الأصدقاء بالتزامن على Mac · MovieNight</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MovieNight",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "macOS",
+  "url": "https://macprotips.github.io/movienight-mac/ar/",
+  "inLanguage": "ar",
+  "image": "https://macprotips.github.io/movienight-mac/images/og.png",
+  
+  "description": "مشغّل فيديو لأجهزة Mac يحافظ على تزامن الفيلم بين ما يصل إلى 12 شخصًا في أماكن مختلفة. يشغّل كل شخص نسخته الخاصة."
+}
+</script>
+
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">الانتقال إلى المحتوى</a>
+  <header class="site-header">
+  <a href="/movienight-mac/ar/" class="brand"><img src="/movienight-mac/images/app-icon-64.png?v=1798516329" alt="" width="28" height="28">MovieNight</a>
+  <nav aria-label="الموقع">
+    <a href="/movienight-mac/ar/#how">كيف يعمل</a>
+    <a href="/movienight-mac/ar/#price">السعر</a>
+    <a href="/movienight-mac/ar/#questions">الأسئلة</a>
+    <a href="/movienight-mac/ar/join/">الانضمام إلى غرفة</a>
+    
+  </nav>
+</header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero wrap">
+  <h1>مشاهدة الأفلام مع أصدقائك في اللحظة نفسها.</h1>
+  <p class="lede">MovieNight مشغّل فيديو لأجهزة Mac. يفتح كل منكم الفيلم نفسه على جهاز Mac لديه، ويُبقي MovieNight الجميع عند النقطة نفسها. وإذا أوقف أحدكم الفيلم مؤقتًا أو تخطى جزءًا منه، يحدث ذلك لدى المجموعة كلها.</p>
+  <div class="ctas">
+    <!-- Macs get the download. Everything else gets a way to send this page to a Mac.
+     Params: k (its text), href, direct (adds a download attribute for a file link). -->
+<span class="btn btn-soon">قريبًا</span>
+
+    <a class="btn btn-secondary" href="#price">الاطلاع على السعر</a>
+  </div>
+</section>
+
+<section class="wrap pair" id="demo" aria-label="جهازا Mac يشغّلان الفيلم نفسه">
+  
+  <figure>
+    <figcaption>جهازك</figcaption>
+    <div class="mac" data-who="أنت">
+      <video class="film" src="/movienight-mac/images/film.mp4?v=1798516329#t=387.5" poster="/movienight-mac/images/film.jpg?v=1798516329" muted playsinline preload="metadata"></video>
+      
+      <div class="glass"></div>
+      <img src="/movienight-mac/images/ar/player-paused.png?v=1798516329" alt="" width="1520" height="1104">
+      <img class="when-playing" src="/movienight-mac/images/ar/player-playing.png?v=1798516329" alt="" width="1520" height="1104">
+      <span class="time" aria-hidden="true">06:27</span>
+      <span class="track"><i></i></span>
+      <input class="seek" type="range" min="0" max="464" step="any" value="387.5" aria-label="موضع التشغيل (جهازك)">
+      <button type="button" class="length" title="التبديل بين المدة والوقت المتبقي">07:44</button>
+      <button type="button" class="mute" aria-label="إلغاء كتم الصوت (جهازك)"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 5.5h3.200L8.600 1.700v12.600L4.200 10.5H1z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path class="on" d="M12 5.300a4 4 0 0 1 0 5.400M14.800 3a7.300 7.300 0 0 1 0 10"/><path class="off" d="M2.500 .9l13 14.200"/></g></svg></button>
+      <span class="track level"><i></i></span>
+      <input class="volume" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="مستوى الصوت (جهازك)">
+      <button type="button" class="back" aria-label="تخطي 10 ثوانٍ للخلف" title="تخطي 10 ثوانٍ للخلف"></button>
+      <button type="button" class="play" aria-label="تشغيل (جهازك)"></button>
+      <button type="button" class="ahead" aria-label="تخطي 10 ثوانٍ للأمام" title="تخطي 10 ثوانٍ للأمام"></button>
+      <button type="button" class="pip" aria-label="صورة داخل الصورة" title="التشغيل في نافذة عائمة"></button>
+      <button type="button" class="full" aria-label="ملء الشاشة" title="ملء الشاشة"></button>
+      <details><summary aria-label="الفصول" title="الفصول"></summary><div class="menu"></div></details>
+      <span class="cursor" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M2 1.5v17.3l4.5-4.2 2.900 6.700 3.100-1.300-2.900-6.600h6.200z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b>أنت</b></span>
+    </div>
+  </figure>
+  
+  <figure>
+    <figcaption>جهاز Sam</figcaption>
+    <div class="mac" data-who="Sam">
+      <canvas class="film" width="1094" height="720"></canvas>
+      <div class="glass"></div>
+      <img src="/movienight-mac/images/ar/player-paused.png?v=1798516329" alt="" width="1520" height="1104">
+      <img class="when-playing" src="/movienight-mac/images/ar/player-playing.png?v=1798516329" alt="" width="1520" height="1104">
+      <span class="time" aria-hidden="true">06:27</span>
+      <span class="track"><i></i></span>
+      <input class="seek" type="range" min="0" max="464" step="any" value="387.5" aria-label="موضع التشغيل (جهاز Sam)">
+      <button type="button" class="length" title="التبديل بين المدة والوقت المتبقي">07:44</button>
+      <button type="button" class="mute" aria-label="إلغاء كتم الصوت (جهاز Sam)"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 5.5h3.200L8.600 1.700v12.600L4.200 10.5H1z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path class="on" d="M12 5.300a4 4 0 0 1 0 5.400M14.800 3a7.300 7.300 0 0 1 0 10"/><path class="off" d="M2.500 .9l13 14.200"/></g></svg></button>
+      <span class="track level"><i></i></span>
+      <input class="volume" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="مستوى الصوت (جهاز Sam)">
+      <button type="button" class="back" aria-label="تخطي 10 ثوانٍ للخلف" title="تخطي 10 ثوانٍ للخلف"></button>
+      <button type="button" class="play" aria-label="تشغيل (جهاز Sam)"></button>
+      <button type="button" class="ahead" aria-label="تخطي 10 ثوانٍ للأمام" title="تخطي 10 ثوانٍ للأمام"></button>
+      <button type="button" class="pip" aria-label="صورة داخل الصورة" title="التشغيل في نافذة عائمة"></button>
+      <button type="button" class="full" aria-label="ملء الشاشة" title="ملء الشاشة"></button>
+      <details><summary aria-label="الفصول" title="الفصول"></summary><div class="menu"></div></details>
+      <span class="cursor" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M2 1.5v17.3l4.5-4.2 2.900 6.700 3.100-1.300-2.900-6.600h6.200z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Sam</b></span>
+    </div>
+  </figure>
+  
+</section>
+<p class="wrap note" id="note">يمكنك تجربته هنا. عند التشغيل أو الإيقاف المؤقت أو التخطي على أحد الجهازين، يتبعه الآخر.</p>
+
+<section class="wrap" id="how">
+  <h2>كيف يعمل</h2>
+  <div class="pair">
+    <figure>
+      <img class="shot" src="/movienight-mac/images/ar/app-alone.jpg?v=1798516329" alt="تطبيق MovieNight بعد إنشاء غرفة مباشرةً. يظهر رمز الغرفة ABCD-2345 في الشريط الجانبي." width="1520" height="1200" loading="lazy">
+      <figcaption>1. إنشاء غرفة. يعطيك MovieNight رمز غرفة لإرساله إلى أصدقائك.</figcaption>
+    </figure>
+    <figure>
+      <img class="shot" src="/movienight-mac/images/ar/app-join.jpg?v=1798516329" alt="تطبيق MovieNight على جهاز Sam، بعد إدخال الرمز ABCD-2345، وزر «الانضمام إلى غرفة» جاهز." width="1520" height="1200" loading="lazy">
+      <figcaption>2. يُدخل أصدقاؤك الرمز في MovieNight على أجهزة Mac لديهم، فينضمون إلى الغرفة.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img class="shot" src="/movienight-mac/images/ar/app-two.jpg?v=1798516329" alt="الفيلم مفتوح في MovieNight. يعرض الشريط الجانبي Alex وSam، والفيديو جاهز لدى كليهما." width="2360" height="1320" loading="lazy">
+    <figcaption>3. يفتح كل شخص نسخته من الفيلم. يعرض الشريط الجانبي الأشخاص الجاهزين، وعندما يصبح الجميع جاهزين، يمكنك النقر على «تشغيل». تتسع الغرفة لما يصل إلى 12 شخصًا.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap">
+  <h2>الإيقاف المؤقت وانقطاع الاتصال</h2>
+  <div class="pair">
+    <figure>
+      <img class="shot" src="/movienight-mac/images/ar/app-ask.jpg?v=1798516329" alt="بطاقة فوق الفيلم: وصل طلب إيقاف مؤقت من Sam. الزران هما «رفض» و«الموافقة على الإيقاف»." width="1520" height="1104" loading="lazy">
+      <figcaption>عند إنشاء غرفة، يمكنك تحديد طريقة عمل الإيقاف المؤقت: السماح لأي شخص بإيقاف الفيلم، أو اشتراط الموافقة أولًا.</figcaption>
+    </figure>
+    <figure>
+      <img class="shot" src="/movienight-mac/images/ar/app-reconnecting.jpg?v=1798516329" alt="بطاقة فوق الفيلم: تجري إعادة الاتصال. يستمر تشغيل الفيلم." width="1520" height="1104" loading="lazy">
+      <figcaption>إذا انقطع اتصال أحد الأشخاص بالإنترنت، يستمر تشغيل الفيلم لديه. وعند عودة الاتصال، يعيده MovieNight إلى التزامن مع المجموعة.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap" id="price">
+  <h2>السعر</h2>
+  <div class="pair text">
+    <div>
+      <p class="lede">يلزمك مفتاح للمشاهدة مع الآخرين. بسعر 10 دولارات، يمكنك شراء 11 مفتاحًا: واحد لك و10 لأصدقائك. كل مفتاح مخصص لشخص واحد ويعمل على جهازَي Mac لديه كحد أقصى.</p>
+      <div class="ctas">
+        <span class="btn btn-soon">قريبًا</span>
+      </div>
+    </div>
+    <p>هذه دفعة لمرة واحدة. لا يوجد اشتراك، ولا يلزمك حساب. تنزيل MovieNight مجاني، ويمكنك استخدامه لمشاهدة الأفلام بمفردك دون مفتاح.</p>
+  </div>
+</section>
+
+<section class="wrap" id="questions">
+  <h2>الأسئلة</h2>
+  <dl class="pair text">
+    <div><dt>هل يحتاج الجميع إلى نسخة من الفيلم؟</dt><dd>نعم. يحتاج كل شخص إلى ملف فيديو للفيلم على جهاز Mac لديه، ويحتاج الجميع إلى الإصدار نفسه. يمكن أن تختلف أنواع الملفات، فملف MP4 وملف MKV للفيلم نفسه يعملان معًا.</dd></div>
+    <div><dt>هل يعمل مع Netflix أو خدمات البث الأخرى؟</dt><dd>لا. يشغّل MovieNight ملفات الفيديو المحفوظة على الـ Mac لديك فقط.</dd></div>
+    <div><dt>ما ملفات الفيديو التي يمكنه تشغيلها؟</dt><dd>يشغّل MovieNight معظم التنسيقات الشائعة، ومنها MP4 وMOV وMKV وWebM وAVI. ويدعم أيضًا الترجمة والفصول والمسارات الصوتية المتعددة.</dd></div>
+    <div><dt>على أي أجهزة Mac يعمل؟</dt><dd>يلزمك جهاز Mac مزود برقاقة M1 من Apple أو أحدث، ونظام macOS 14 أو أحدث. لا يوجد إصدار لنظام Windows.</dd></div>
+    <div><dt>هل يمكنني المشاهدة على التلفاز؟</dt><dd>نعم. عند المشاهدة مع الأصدقاء، يمكنك توصيل الـ Mac بالتلفاز بكابل. لا يتوفر البث السريع إلا عند المشاهدة بمفردك، لأنه لا يمكن الحفاظ على تزامنه مع الغرفة.</dd></div>
+    <div><dt>ما المعلومات التي يشاركها؟</dt><dd>لا يغادر الفيلم ولا اسم ملفه الـ Mac لديك أبدًا. لتشغيل الغرفة، يرسل MovieNight تفاصيل مثل الاسم الذي اخترته وموضعك في الفيلم وحجم الملف ومدته، ويستخدمها للتحقق من أن لدى الجميع الفيلم نفسه. القائمة الكاملة موجودة في <a href="/movienight-mac/ar/privacy/">سياسة الخصوصية</a>.</dd></div>
+  </dl>
+</section>
+
+<script src="/movienight-mac/demo.js?v=1798516329" defer></script>
+
+
+  </main>
+  <footer class="site-footer">
+  <p>© 2026 macprotips. الفيلم المعروض هو <a href="https://studio.blender.org/projects/spring/">Spring</a> من Blender Studio، بعد قص الصورة، بموجب رخصة <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav aria-label="التذييل">
+    <a href="/movienight-mac/ar/support/">الدعم</a>
+    <a href="/movienight-mac/ar/privacy/">الخصوصية</a>
+    
+    <select class="language" aria-label="اللغة" data-language>
+      <option value="en" lang="en">English</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="es" lang="es">Español</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="it" lang="it">Italiano</option>
+      <option value="nl" lang="nl">Nederlands</option>
+      <option value="pl" lang="pl">Polski</option>
+      <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="he" lang="he">עברית</option>
+      <option value="ar" lang="ar" selected>العربية</option>
+    </select>
+  </nav>
+</footer>
+
+  <script src="/movienight-mac/script.js?v=1798516329"></script>
+</body>
+</html>

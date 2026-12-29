@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+<script>
+  /* A first visit to an English page opens the reader's own language, if the site has it.
+     The language menu in the footer always wins. */
+  window.BASE = "/movienight-mac" // the folder the site is in, if any
+  ;(function () {
+    var codes = ['en', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'pt-BR', 'ja', 'zh-Hans', 'zh-Hant', 'he', 'ar'], here = 'it', chosen
+    try { chosen = localStorage.getItem('language') } catch (e) {}
+    if (here !== 'en' || "support" === "missing") return
+    var match = function (l) {
+      l = l.toLowerCase()
+      if (/^zh/.test(l)) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans'
+      if (/^pt/.test(l)) return 'pt-BR'
+      if (/^iw/.test(l)) return 'he'
+      return codes.filter(function (c) { return c === l.slice(0, 2) })[0]
+    }
+    var want = chosen || (navigator.languages || [navigator.language || 'en']).map(match).filter(Boolean)[0]
+    if (want && want !== 'en' && codes.indexOf(want) > 0) { window.LEAVING = true; location.replace(BASE + '/' + want.toLowerCase() + location.pathname.slice(BASE.length) + location.search + location.hash) }
+  })()
+</script>
+<script>
+  /* Runs before first paint so the wrong button never flashes. */
+  (function () {
+    var ua = navigator.userAgent || ''
+    var isIOS = /iPhone|iPod|iPad/.test(ua)
+    var isMacUA = /Macintosh|Mac OS X/.test(ua)
+    var isIpadDesktop = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
+    var isMac = isMacUA && !isIOS && !isIpadDesktop
+    document.documentElement.classList.add(isMac ? 'is-mac' : 'is-not-mac')
+  })()
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Risposte alle domande più comuni su chiavi, stanze, sincronia e audio in MovieNight.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MovieNight">
+<meta property="og:title" content="Supporto · MovieNight">
+<meta property="og:description" content="Risposte alle domande più comuni su chiavi, stanze, sincronia e audio in MovieNight.">
+<meta property="og:image" content="https://macprotips.github.io/movienight-mac/images/it/og.png?v=1798516329">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://macprotips.github.io/movienight-mac/it/support/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Supporto · MovieNight">
+<meta name="twitter:description" content="Risposte alle domande più comuni su chiavi, stanze, sincronia e audio in MovieNight.">
+<meta name="twitter:image" content="https://macprotips.github.io/movienight-mac/images/it/og.png?v=1798516329">
+<link rel="canonical" href="https://macprotips.github.io/movienight-mac/it/support/">
+<link rel="alternate" hreflang="en" href="https://macprotips.github.io/movienight-mac/support/">
+<link rel="alternate" hreflang="de" href="https://macprotips.github.io/movienight-mac/de/support/">
+<link rel="alternate" hreflang="es" href="https://macprotips.github.io/movienight-mac/es/support/">
+<link rel="alternate" hreflang="fr" href="https://macprotips.github.io/movienight-mac/fr/support/">
+<link rel="alternate" hreflang="it" href="https://macprotips.github.io/movienight-mac/it/support/">
+<link rel="alternate" hreflang="nl" href="https://macprotips.github.io/movienight-mac/nl/support/">
+<link rel="alternate" hreflang="pl" href="https://macprotips.github.io/movienight-mac/pl/support/">
+<link rel="alternate" hreflang="pt-BR" href="https://macprotips.github.io/movienight-mac/pt-br/support/">
+<link rel="alternate" hreflang="ja" href="https://macprotips.github.io/movienight-mac/ja/support/">
+<link rel="alternate" hreflang="zh-Hans" href="https://macprotips.github.io/movienight-mac/zh-hans/support/">
+<link rel="alternate" hreflang="zh-Hant" href="https://macprotips.github.io/movienight-mac/zh-hant/support/">
+<link rel="alternate" hreflang="he" href="https://macprotips.github.io/movienight-mac/he/support/">
+<link rel="alternate" hreflang="ar" href="https://macprotips.github.io/movienight-mac/ar/support/">
+<link rel="alternate" hreflang="x-default" href="https://macprotips.github.io/movienight-mac/support/">
+<link rel="icon" type="image/png" sizes="64x64" href="/movienight-mac/images/app-icon-64.png?v=1798516329">
+<link rel="apple-touch-icon" href="/movienight-mac/images/app-icon-256.png?v=1798516329">
+<link rel="stylesheet" href="/movienight-mac/styles.css?v=1798516329">
+<script>window.TEXT = {"js_copy_link": "Copia il link per il mio Mac", "js_link_copied": "Link copiato", "js_full": "Attiva modalità a tutto schermo", "js_full_exit": "Disattiva modalità a tutto schermo", "js_play": "Riproduci", "js_pause": "Pausa", "js_mute": "Disattiva audio", "js_unmute": "Attiva audio", "js_time_of": "[time] di [length]", "js_chapters": ["Inverno","La montagna","La foresta","Gli spiriti","Il fuoco","Primavera","Titoli di coda"], "js_you_play": "Hai premuto play e il film è partito su entrambi i Mac.", "js_sam_play": "Sam ha premuto play e il film è partito su entrambi i Mac.", "js_you_pause": "Hai messo in pausa e il film si è fermato su entrambi i Mac.", "js_sam_pause": "Sam ha messo in pausa e il film si è fermato su entrambi i Mac.", "js_you_back": "Hai riportato indietro il film di 10 secondi su entrambi i Mac.", "js_sam_back": "Sam ha riportato indietro il film di 10 secondi su entrambi i Mac.", "js_you_ahead": "Hai mandato avanti il film di 10 secondi su entrambi i Mac.", "js_sam_ahead": "Sam ha mandato avanti il film di 10 secondi su entrambi i Mac.", "js_you_move": "Hai spostato il film a un altro punto su entrambi i Mac.", "js_sam_move": "Sam ha spostato il film a un altro punto su entrambi i Mac.", "js_you_chapter": "Hai scelto il capitolo “[chapter]” su entrambi i Mac.", "js_sam_chapter": "Sam ha scelto il capitolo “[chapter]” su entrambi i Mac.", "js_you_volume": "Il volume è personale, quindi è cambiato solo sul tuo Mac.", "js_sam_volume": "Il volume è personale, quindi è cambiato solo sul Mac di Sam.", "js_pip_on": "Ora il film è in una finestra fluttuante. Se lo metti in pausa lì, si ferma su entrambi i Mac.", "js_pip_off": "Il film è tornato nella sua finestra.", "js_pip_no": "Qui il browser non può aprire una finestra fluttuante, ma l’app può farlo.", "js_join_invited": "Hai ricevuto un invito a guardare un film", "js_join_bad_code": "Questo codice della stanza non è valido. Il codice è formato da 8 lettere e numeri, ad esempio ABCD-2345.", "js_join_on_mac": "Questo è il codice della stanza. Apri MovieNight, poi fai clic su “Entra nella stanza”.", "js_join_not_mac": "MovieNight è un’app per Mac. Apri questo link sul Mac, oppure inserisci lì questo codice in MovieNight.", "js_keys_thanks": "Grazie per aver acquistato MovieNight.", "js_keys_empty": "Questa pagina elenca le tue chiavi dopo l’acquisto. Se hai perso il link, contatta il supporto e indica l’indirizzo email usato per il pagamento.", "js_keys_incomplete": "Questo link è incompleto. Usa la pagina salvata nei preferiti, oppure contatta il supporto e indica l’indirizzo email usato per il pagamento.", "js_keys_unknown": "Non abbiamo trovato questo acquisto. Usa la pagina salvata nei preferiti, oppure contatta il supporto e indica l’indirizzo email usato per il pagamento.", "js_keys_refunded": "Questo acquisto è stato rimborsato, quindi le sue chiavi non funzionano più.", "js_keys_not_paid": "Il pagamento non è ancora stato confermato. Ricarica questa pagina tra un minuto.", "js_keys_not_confirmed": "Per il momento non siamo riusciti a confermare il pagamento. Ricarica questa pagina tra un minuto.", "js_keys_failed": "Non siamo riusciti a caricare le tue chiavi. Ricarica questa pagina tra un minuto, oppure contatta il supporto e indica l’indirizzo email usato per il pagamento.", "js_keys_offline": "Non siamo riusciti a caricare le tue chiavi. Controlla la connessione a internet, poi ricarica questa pagina.", "js_key": "Chiave [number]", "js_key_yours": "Chiave 1 · La tua", "js_key_in_use": "In uso", "js_key_unused": "Non ancora usata", "js_copy": "Copia", "js_copied": "Copiato", "js_copy_key": "Copia la chiave [number]", "js_copy_all": "Copia tutte le chiavi", };</script>
+<title>Supporto · MovieNight</title>
+
+</head>
+<body data-page="support">
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+  <header class="site-header">
+  <a href="/movienight-mac/it/" class="brand"><img src="/movienight-mac/images/app-icon-64.png?v=1798516329" alt="" width="28" height="28">MovieNight</a>
+  <nav aria-label="Sito">
+    <a href="/movienight-mac/it/#how">Come funziona</a>
+    <a href="/movienight-mac/it/#price">Prezzi</a>
+    <a href="/movienight-mac/it/#questions">Domande</a>
+    <a href="/movienight-mac/it/join/">Entra in una stanza</a>
+    
+  </nav>
+</header>
+
+  <main id="main" tabindex="-1">
+    <section class="center">
+  <h1>Supporto</h1>
+  
+  <div class="ctas"><a class="btn btn-secondary" href="/movienight-mac/it/#how">Scopri come funziona MovieNight</a></div>
+</section>
+
+<section class="doc">
+  
+
+  <h2>Perché MovieNight dice che il mio film non corrisponde?</h2>
+  <p>Il tuo film ha una durata diversa da quello usato nella stanza, quindi potresti avere un’altra versione, ad esempio una versione estesa. Apri la stessa versione degli altri. Se sei l’host e vuoi cambiare film, apri quello nuovo e scegli “Usa questo film per tutti”.</p>
+
+  <h2>Cosa faccio se il film di qualcuno non è in sincronia?</h2>
+  <p>Sul Mac di quella persona, scegli Stanza&nbsp;› Riallinea questo Mac. Per gli altri non cambia nulla. Se continua a succedere, il video potrebbe essere troppo pesante per quel Mac. Scegli File&nbsp;› Crea copia più leggera per creare una versione più facile da riprodurre.</p>
+
+  <h2>Cosa faccio se l’audio non coincide con le immagini?</h2>
+  <p>Se succede a tutti, metti in pausa il film e regola “Ritardo audio” nella barra laterale della stanza. Se succede solo a te, probabilmente dipende da un ritardo delle cuffie o degli altoparlanti Bluetooth.</p>
+
+  <h2>Cosa succede se qualcuno perde la connessione?</h2>
+  <p>Il suo film continua mentre MovieNight si riconnette, e tu non devi fare nulla. Se quella persona deve entrare di nuovo, può usare lo stesso codice della stanza.</p>
+
+  <h2>Posso guardare il film sulla TV?</h2>
+  <p>Sì. Se guardi il film con i tuoi amici, collega il Mac alla TV con un cavo. AirPlay è disponibile solo quando guardi per conto tuo, perché non può restare in sincronia con una stanza.</p>
+
+  
+</section>
+
+
+  </main>
+  <footer class="site-footer">
+  <p>© 2026 macprotips. Il film mostrato è <a href="https://studio.blender.org/projects/spring/">Spring</a> di Blender Studio, ritagliato, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav aria-label="Piè di pagina">
+    <a href="/movienight-mac/it/support/">Supporto</a>
+    <a href="/movienight-mac/it/privacy/">Privacy</a>
+    
+    <select class="language" aria-label="Lingua" data-language>
+      <option value="en" lang="en">English</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="es" lang="es">Español</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="it" lang="it" selected>Italiano</option>
+      <option value="nl" lang="nl">Nederlands</option>
+      <option value="pl" lang="pl">Polski</option>
+      <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="he" lang="he">עברית</option>
+      <option value="ar" lang="ar">العربية</option>
+    </select>
+  </nav>
+</footer>
+
+  <script src="/movienight-mac/script.js?v=1798516329"></script>
+</body>
+</html>
